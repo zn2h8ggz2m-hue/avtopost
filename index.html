@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Автопост — автосервис в Махачкале | Ремонт, кондиционеры, проточка дисков</title>
+  <meta name="description" content="Автосервис «Автопост» в Махачкале: честный ремонт, заправка кондиционеров, проточка тормозных дисков без снятия. ул. Таркинская, 32. Рейтинг 4.7 в 2ГИС.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Автопост — автосервис в Махачкале">
+  <meta property="og:description" content="Честный ремонт без навязывания лишних услуг. Кондиционеры, проточка дисков, ходовая. ул. Таркинская, 32.">
+  <meta property="og:image" content="hero.jpg">
+  <meta property="og:locale" content="ru_RU">
+
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            graphite: '#0E1013',
+            card: '#171A20',
+            accent: '#FF6B00',
+            'accent-hover': '#E55F00',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Montserrat', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body { overflow-x: hidden; }
+    .hero-bg {
+      background-image: linear-gradient(to bottom, rgba(14, 16, 19, 0.85) 0%, rgba(14, 16, 19, 0.75) 40%, rgba(14, 16, 19, 0.92) 100%), url('hero.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+    .accordion-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s ease;
+    }
+    .accordion-panel.open {
+      grid-template-rows: 1fr;
+    }
+    .accordion-panel > div {
+      overflow: hidden;
+    }
+    .tab-btn.active {
+      background-color: rgba(255, 107, 0, 0.15);
+      border-color: rgba(255, 107, 0, 0.5);
+      color: #FF6B00;
+    }
+    .work-img {
+      transition: transform 0.5s ease;
+    }
+    .work-card:hover .work-img {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body class="bg-graphite text-white font-sans antialiased pb-20 md:pb-0">
+
+  <!-- Header -->
+  <header id="header" class="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-graphite/80 backdrop-blur-md">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex h-[4.25rem] items-center justify-between gap-3 md:h-16">
+        <a href="#" class="flex min-w-0 items-center gap-2.5 sm:gap-3">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-accent bg-white p-1.5">
+            <img src="logo.png" alt="Автопост" class="h-full w-full object-contain" width="40" height="40">
+          </span>
+          <span class="min-w-0">
+            <span class="font-display block truncate text-sm font-bold tracking-wide sm:text-base">АВТОПОСТ</span>
+            <span class="block truncate text-[10px] text-white/50 sm:text-xs">Автосервис · Махачкала</span>
+          </span>
+        </a>
+
+        <nav class="hidden items-center gap-1 text-sm text-white/70 lg:flex" aria-label="Основное меню">
+          <a href="#services" class="rounded-lg px-3 py-2 transition hover:bg-white/5 hover:text-white">Услуги и цены</a>
+          <a href="#works" class="rounded-lg px-3 py-2 transition hover:bg-white/5 hover:text-white">Работы</a>
+          <a href="#reviews" class="rounded-lg px-3 py-2 transition hover:bg-white/5 hover:text-white">Отзывы</a>
+          <a href="#contacts" class="rounded-lg px-3 py-2 transition hover:bg-white/5 hover:text-white">Контакты</a>
+        </nav>
+
+        <p class="hidden max-w-[200px] truncate text-right text-xs text-white/45 xl:block">
+          ул. Таркинская, 32 · 10:00–18:00
+        </p>
+
+        <div class="flex items-center gap-2">
+          <a href="tel:+79898704958" class="hidden min-h-[44px] items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-accent-hover sm:inline-flex">
+            <i data-lucide="phone" class="h-4 w-4" aria-hidden="true"></i>
+            Позвонить
+          </a>
+          <button type="button" id="menu-toggle" class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-white/10 text-white lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню">
+            <i data-lucide="menu" class="h-6 w-6" id="menu-icon" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-menu" class="hidden border-t border-white/10 py-4 lg:hidden" aria-label="Мобильное меню">
+        <div class="flex flex-col gap-1">
+          <a href="#services" class="mobile-link min-h-[44px] rounded-lg px-3 py-3 text-white/80 hover:bg-white/5">Услуги и цены</a>
+          <a href="#works" class="mobile-link min-h-[44px] rounded-lg px-3 py-3 text-white/80 hover:bg-white/5">Работы</a>
+          <a href="#reviews" class="mobile-link min-h-[44px] rounded-lg px-3 py-3 text-white/80 hover:bg-white/5">Отзывы</a>
+          <a href="#faq" class="mobile-link min-h-[44px] rounded-lg px-3 py-3 text-white/80 hover:bg-white/5">Вопросы</a>
+          <a href="#contacts" class="mobile-link min-h-[44px] rounded-lg px-3 py-3 text-white/80 hover:bg-white/5">Контакты</a>
+          <a href="tel:+79898704958" class="mt-2 flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-accent font-semibold text-white sm:hidden">
+            <i data-lucide="phone" class="h-5 w-5" aria-hidden="true"></i>
+            Позвонить: +7 (989) 870-49-58
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero-bg relative flex min-h-[100dvh] flex-col justify-center pt-[4.25rem]">
+      <div class="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+        <div class="flex flex-col items-center text-center">
+          <div class="mb-6 inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full border border-white/10 bg-card/80 px-4 py-2 text-xs text-white/80 backdrop-blur sm:text-sm">
+            <i data-lucide="star" class="h-4 w-4 text-accent" fill="#FF6B00" aria-hidden="true"></i>
+            <span>Рейтинг 4.7 в 2ГИС · Советский район, Махачкала</span>
+          </div>
+
+          <h1 class="font-display text-[1.375rem] font-bold leading-tight text-white sm:text-3xl md:text-4xl lg:max-w-4xl lg:text-[2.5rem]">
+            Автосервис «Автопост» — честный ремонт без навязывания лишних услуг
+          </h1>
+
+          <p class="mt-5 max-w-2xl text-sm leading-relaxed text-white/65 sm:text-base md:text-lg">
+            Заправка и ремонт автокондиционеров, проточка тормозных дисков без снятия, диагностика и ремонт ходовой части. Рядом с боксом есть автомагазин — не нужно ездить по городу за запчастями.
+          </p>
+
+          <div class="mt-8 flex w-full max-w-md flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
+            <a href="https://wa.me/79898704958?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D0%B0%D0%B2%D1%82%D0%BE%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%BF%D0%BE%D1%81%D1%82" target="_blank" rel="noopener noreferrer" class="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-accent/20 transition hover:bg-accent-hover sm:w-auto sm:min-w-[240px]">
+              <i data-lucide="message-circle" class="h-5 w-5" aria-hidden="true"></i>
+              Записаться в WhatsApp
+            </a>
+            <a href="tel:+79898704958" class="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl border border-white/25 bg-transparent px-6 py-3.5 text-base font-semibold text-white transition hover:border-accent hover:text-accent sm:w-auto">
+              <i data-lucide="phone" class="h-5 w-5" aria-hidden="true"></i>
+              Позвонить: +7 (989) 870-49-58
+            </a>
+          </div>
+
+          <div class="mt-10 grid w-full max-w-3xl grid-cols-1 gap-3 sm:grid-cols-3">
+            <article class="flex items-start gap-3 rounded-xl border border-white/10 bg-card/90 p-4 text-left backdrop-blur">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/15 text-accent">
+                <i data-lucide="badge-check" class="h-5 w-5" aria-hidden="true"></i>
+              </span>
+              <p class="text-xs leading-snug text-white/75 sm:text-sm">Рейтинг 4.7 в 2ГИС <span class="text-white/45">(17 оценок)</span></p>
+            </article>
+            <article class="flex items-start gap-3 rounded-xl border border-white/10 bg-card/90 p-4 text-left backdrop-blur">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/15 text-accent">
+                <i data-lucide="store" class="h-5 w-5" aria-hidden="true"></i>
+              </span>
+              <p class="text-xs leading-snug text-white/75 sm:text-sm">Автомагазин прямо рядом с боксом</p>
+            </article>
+            <article class="flex items-start gap-3 rounded-xl border border-white/10 bg-card/90 p-4 text-left backdrop-blur">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/15 text-accent">
+                <i data-lucide="shield-check" class="h-5 w-5" aria-hidden="true"></i>
+              </span>
+              <p class="text-xs leading-snug text-white/75 sm:text-sm">Гарантия на выполненные работы</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust strip (desktop echo) -->
+    <section class="border-y border-white/10 bg-card/50 py-4" aria-hidden="true">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-6 px-4 text-xs text-white/55 sm:gap-10 sm:text-sm">
+        <span class="flex items-center gap-2"><i data-lucide="star" class="h-4 w-4 text-accent"></i> 4.7 в 2ГИС</span>
+        <span class="flex items-center gap-2"><i data-lucide="wrench" class="h-4 w-4 text-accent"></i> Все марки авто</span>
+        <span class="flex items-center gap-2"><i data-lucide="disc-3" class="h-4 w-4 text-accent"></i> Проточка без снятия</span>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="text-center">
+          <h2 class="font-display text-2xl font-bold sm:text-3xl">Услуги и цены</h2>
+          <p class="mt-3 text-sm text-white/55 sm:text-base">Актуальный прайс — выберите раздел</p>
+        </div>
+
+        <div class="mt-8 flex flex-col gap-2 sm:mt-10 sm:flex-row sm:flex-wrap sm:justify-center" role="tablist" aria-label="Разделы прайса">
+          <button type="button" role="tab" id="tab-ac" aria-selected="true" aria-controls="panel-ac" class="tab-btn active min-h-[48px] w-full rounded-xl border border-white/10 bg-card px-4 py-3 text-left text-sm font-semibold transition sm:w-auto sm:text-center" data-tab="ac">
+            <span class="flex items-center justify-center gap-2 sm:justify-start">
+              <i data-lucide="snowflake" class="h-4 w-4" aria-hidden="true"></i>
+              Автокондиционеры
+            </span>
+          </button>
+          <button type="button" role="tab" id="tab-disc" aria-selected="false" aria-controls="panel-disc" class="tab-btn min-h-[48px] w-full rounded-xl border border-white/10 bg-card px-4 py-3 text-left text-sm font-semibold text-white/70 transition sm:w-auto sm:text-center" data-tab="disc">
+            <span class="flex items-center justify-center gap-2 sm:justify-start">
+              <i data-lucide="circle-dot" class="h-4 w-4" aria-hidden="true"></i>
+              Проточка дисков
+            </span>
+          </button>
+          <button type="button" role="tab" id="tab-chassis" aria-selected="false" aria-controls="panel-chassis" class="tab-btn min-h-[48px] w-full rounded-xl border border-white/10 bg-card px-4 py-3 text-left text-sm font-semibold text-white/70 transition sm:w-auto sm:text-center" data-tab="chassis">
+            <span class="flex items-center justify-center gap-2 sm:justify-start">
+              <i data-lucide="settings" class="h-4 w-4" aria-hidden="true"></i>
+              Ходовая и ТО
+            </span>
+          </button>
+        </div>
+
+        <div class="mt-6">
+          <!-- AC panel -->
+          <div id="panel-ac" role="tabpanel" aria-labelledby="tab-ac" class="tab-panel rounded-2xl border border-white/10 bg-card p-5 sm:p-8">
+            <ul class="divide-y divide-white/10">
+              <li class="flex flex-col gap-1 py-4 first:pt-0 sm:flex-row sm:items-center sm:justify-between">
+                <span class="text-sm sm:text-base">Заправка с проверкой на утечку</span>
+                <span class="font-display font-bold text-accent">3 000 ₽</span>
+              </li>
+              <li class="flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <span class="text-sm sm:text-base">Заправка без проверки</span>
+                <span class="font-display font-bold text-accent">1 200 ₽</span>
+              </li>
+              <li class="flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <span class="text-sm sm:text-base">Диагностика автокондиционера</span>
+                <span class="font-display font-bold text-accent">от 300 ₽</span>
+              </li>
+              <li class="flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <span class="text-sm sm:text-base">Диагностика электрики кондиционера</span>
+                <span class="font-display font-bold text-accent">от 500 ₽</span>
+              </li>
+              <li class="flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <span class="text-sm sm:text-base">Антибактериальная обработка испарителя</span>
+                <span class="font-display font-bold text-accent">800 ₽</span>
+              </li>
+              <li class="flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <span class="text-sm sm:text-base">Замена трубок / клапанов</span>
+                <span class="font-display font-bold text-accent">от 300 ₽</span>
+              </li>
+              <li class="flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <span class="text-sm sm:text-base">Замена радиатора или компрессора</span>
+                <span class="font-display font-bold text-accent">от 1 000 ₽</span>
+              </li>
+            </ul>
+            <a href="https://wa.me/79898704958?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D0%B4%D0%B8%D1%86%D0%B8%D0%BE%D0%BD%D0%B5%D1%80" target="_blank" rel="noopener noreferrer" class="mt-6 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-accent text-sm font-semibold transition hover:bg-accent-hover">
+              <i data-lucide="message-circle" class="h-4 w-4" aria-hidden="true"></i>
+              Записаться в WhatsApp
+            </a>
+          </div>
+
+          <!-- Disc panel -->
+          <div id="panel-disc" role="tabpanel" aria-labelledby="tab-disc" class="tab-panel hidden rounded-2xl border border-white/10 bg-card p-5 sm:p-8">
+            <p class="mb-6 text-sm leading-relaxed text-white/60">
+              Проточка тормозных дисков без снятия с автомобиля — убираем биение руля и скрип
+            </p>
+            <ul class="divide-y divide-white/10">
+              <li class="flex flex-col gap-1 py-4 first:pt-0 sm:flex-row sm:items-center sm:justify-between">
+                <span class="text-sm sm:text-base">Отечественные авто (Приора, Гранта, Калина и др.)</span>
+                <span class="font-display shrink-0 font-bold text-accent">1 000 – 1 200 ₽</span>
+              </li>
+              <li class="flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <span class="text-sm sm:text-base">Иномарки</span>
+                <span class="font-display font-bold text-accent">1 400 – 1 800 ₽</span>
+              </li>
+              <li class="flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <span class="text-sm sm:text-base">Внедорожники и премиум-класс</span>
+                <span class="font-display font-bold text-accent">2 000 ₽</span>
+              </li>
+            </ul>
+            <a href="https://wa.me/79898704958?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%BE%D1%82%D0%BE%D1%87%D0%BA%D1%83%20%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2" target="_blank" rel="noopener noreferrer" class="mt-6 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-accent text-sm font-semibold transition hover:bg-accent-hover">
+              <i data-lucide="message-circle" class="h-4 w-4" aria-hidden="true"></i>
+              Записаться в WhatsApp
+            </a>
+          </div>
+
+          <!-- Chassis panel -->
+          <div id="panel-chassis" role="tabpanel" aria-labelledby="tab-chassis" class="tab-panel hidden rounded-2xl border border-white/10 bg-card p-5 sm:p-8">
+            <ul class="space-y-4">
+              <li class="flex gap-3 text-sm sm:text-base">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span>
+                <span>Диагностика и ремонт ходовой части — по результатам осмотра</span>
+              </li>
+              <li class="flex gap-3 text-sm sm:text-base">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span>
+                <span>Замена тормозных колодок и обслуживание суппортов</span>
+              </li>
+              <li class="flex gap-3 text-sm sm:text-base">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span>
+                <span>Замена масла, фильтров и плановое ТО</span>
+              </li>
+              <li class="flex gap-3 text-sm sm:text-base">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span>
+                <span>Слесарные работы любой сложности</span>
+              </li>
+            </ul>
+            <a href="https://wa.me/79898704958?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%20%D1%85%D0%BE%D0%B4%D0%BE%D0%B2%D0%BE%D0%B9" target="_blank" rel="noopener noreferrer" class="mt-6 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-accent text-sm font-semibold transition hover:bg-accent-hover">
+              <i data-lucide="message-circle" class="h-4 w-4" aria-hidden="true"></i>
+              Записаться в WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Works -->
+    <section id="works" class="border-t border-white/10 bg-card/30 py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <h2 class="text-center font-display text-2xl font-bold sm:text-3xl">Наши работы в боксе</h2>
+        <p class="mt-3 text-center text-sm text-white/55">Реальные фото с ул. Таркинской</p>
+
+        <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <article class="work-card group overflow-hidden rounded-2xl border border-white/10 bg-card">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="work1.jpg" alt="Проточка тормозных дисков" class="work-img h-full w-full object-cover" width="600" height="450" loading="lazy">
+            </div>
+            <p class="p-4 text-sm text-white/80 sm:text-base">Проточка тормозных дисков без снятия</p>
+          </article>
+          <article class="work-card group overflow-hidden rounded-2xl border border-white/10 bg-card">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="work2.jpg" alt="Обслуживание в боксе Автопост" class="work-img h-full w-full object-cover" width="600" height="450" loading="lazy">
+            </div>
+            <p class="p-4 text-sm text-white/80 sm:text-base">Обслуживание и ремонт в нашем боксе на Таркинской</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <h2 class="text-center font-display text-2xl font-bold sm:text-3xl">Отзывы клиентов из 2ГИС</h2>
+
+        <a href="https://2gis.ru/makhachkala/firm/70000001025695884" target="_blank" rel="noopener noreferrer" class="mx-auto mt-6 flex max-w-md flex-wrap items-center justify-center gap-2 rounded-xl border border-accent/30 bg-accent/10 px-4 py-3 text-sm transition hover:bg-accent/20">
+          <span class="flex items-center gap-0.5 text-amber-400" aria-label="Рейтинг 4.7 из 5">
+            <i data-lucide="star" class="h-4 w-4 fill-amber-400 text-amber-400"></i>
+            <i data-lucide="star" class="h-4 w-4 fill-amber-400 text-amber-400"></i>
+            <i data-lucide="star" class="h-4 w-4 fill-amber-400 text-amber-400"></i>
+            <i data-lucide="star" class="h-4 w-4 fill-amber-400 text-amber-400"></i>
+            <i data-lucide="star" class="h-4 w-4 fill-amber-400/80 text-amber-400"></i>
+          </span>
+          <span class="font-semibold text-white">Рейтинг 4.7</span>
+          <span class="text-white/60">на основе отзывов в 2ГИС</span>
+          <i data-lucide="external-link" class="h-4 w-4 text-accent" aria-hidden="true"></i>
+        </a>
+
+        <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <article class="rounded-2xl border border-white/10 bg-card p-5 sm:p-6">
+            <div class="mb-3 flex items-center justify-between gap-2">
+              <span class="font-display text-sm font-bold">Ибрагим Умавов</span>
+              <time class="text-xs text-white/45" datetime="2026-06">июнь 2026</time>
+            </div>
+            <div class="mb-4 flex gap-0.5 text-amber-400" aria-hidden="true">
+              <i data-lucide="star" class="h-3.5 w-3.5 fill-amber-400"></i>
+              <i data-lucide="star" class="h-3.5 w-3.5 fill-amber-400"></i>
+              <i data-lucide="star" class="h-3.5 w-3.5 fill-amber-400"></i>
+              <i data-lucide="star" class="h-3.5 w-3.5 fill-amber-400"></i>
+              <i data-lucide="star" class="h-3.5 w-3.5 fill-amber-400"></i>
+            </div>
+            <p class="text-sm leading-relaxed text-white/70">Всё отлично! Заправили кондиционер и устранили утечку оперативно</p>
+          </article>
+
+          <article class="rounded-2xl border border-white/10 bg-card p-5 sm:p-6">
+            <div class="mb-3 flex items-center justify-between gap-2">
+              <span class="font-display text-sm font-bold">Заур Абаев</span>
+              <time class="text-xs text-white/45" datetime="2026-06">июнь 2026</time>
+            </div>
+            <div class="mb-4 flex gap-0.5 text-amber-400" aria-hidden="true">
+              <i data-lucide="star" class="h-3.5 w-3.5 fill-amber-400"></i>
+              <i data-lucide="star" class="h-3.5 w-3.5 fill-amber-400"></i>
+              <i data-lucide="star" class="h-3.5 w-3.5 fill-amber-400"></i>
+              <i data-lucide="star" class="h-3.5 w-3.5 fill-amber-400"></i>
+              <i data-lucide="star" class="h-3.5 w-3.5 fill-amber-400"></i>
+            </div>
+            <p class="text-sm leading-relaxed text-white/70">Отличное место, добросовестные мастера, а ещё удобно, что рядом есть автомагазин</p>
+          </article>
+
+          <article class="rounded-2xl border border-white/10 bg-card p-5 sm:p-6">
+            <div class="mb-3 flex items-center justify-between gap-2">
+              <span class="font-display text-sm font-bold">Артур Меджидов</span>
+              <time class="text-xs text-white/45" datetime="2025-06">июнь 2025</time>
+            </div>
+            <div class="mb-4 flex gap-0.5 text-amber-400" aria-hidden="true">
+              <i data-lucide="star" class="h-3.5 w-3.5 fill-amber-400"></i>
+              <i data-lucide="star" class="h-3.5 w-3.5 fill-amber-400"></i>
+              <i data-lucide="star" class="h-3.5 w-3.5 fill-amber-400"></i>
+              <i data-lucide="star" class="h-3.5 w-3.5 fill-amber-400"></i>
+              <i data-lucide="star" class="h-3.5 w-3.5 fill-amber-400"></i>
+            </div>
+            <p class="text-sm leading-relaxed text-white/70">Заехал на сервис Автопост, заправил фреон, кондиционер начал работать исправно, снова холодит. Мастера отзывчивые и пунктуальные</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="border-t border-white/10 bg-card/30 py-14 sm:py-20">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        <h2 class="text-center font-display text-2xl font-bold sm:text-3xl">Частые вопросы</h2>
+        <p class="mt-3 text-center text-sm text-white/55">Коротко о том, что спрашивают чаще всего</p>
+
+        <div class="mt-10 space-y-3" id="faq-accordion">
+          <div class="faq-item rounded-xl border border-white/10 bg-card">
+            <button type="button" class="faq-trigger flex min-h-[56px] w-full items-center justify-between gap-4 px-4 py-4 text-left text-sm font-semibold sm:px-5 sm:text-base" aria-expanded="true">
+              Есть ли гарантия на работы?
+              <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-accent transition-transform" aria-hidden="true"></i>
+            </button>
+            <div class="accordion-panel open">
+              <div>
+                <p class="px-4 pb-4 text-sm leading-relaxed text-white/60 sm:px-5">Да, мы даём гарантию на все выполненные работы.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-xl border border-white/10 bg-card">
+            <button type="button" class="faq-trigger flex min-h-[56px] w-full items-center justify-between gap-4 px-4 py-4 text-left text-sm font-semibold sm:px-5 sm:text-base" aria-expanded="false">
+              Берёте любые марки авто?
+              <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-accent transition-transform" aria-hidden="true"></i>
+            </button>
+            <div class="accordion-panel">
+              <div>
+                <p class="px-4 pb-4 text-sm leading-relaxed text-white/60 sm:px-5">Работаем как с отечественными автомобилями, так и с иномарками, кроссоверами и внедорожниками.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-xl border border-white/10 bg-card">
+            <button type="button" class="faq-trigger flex min-h-[56px] w-full items-center justify-between gap-4 px-4 py-4 text-left text-sm font-semibold sm:px-5 sm:text-base" aria-expanded="false">
+              Есть ли бесплатная диагностика при ремонте?
+              <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-accent transition-transform" aria-hidden="true"></i>
+            </button>
+            <div class="accordion-panel">
+              <div>
+                <p class="px-4 pb-4 text-sm leading-relaxed text-white/60 sm:px-5">Уточните по вашей проблеме в WhatsApp или по телефону — при последующем ремонте в нашем сервисе условия диагностики максимально выгодные.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-xl border border-white/10 bg-card">
+            <button type="button" class="faq-trigger flex min-h-[56px] w-full items-center justify-between gap-4 px-4 py-4 text-left text-sm font-semibold sm:px-5 sm:text-base" aria-expanded="false">
+              Нужно ли заранее покупать запчасти?
+              <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-accent transition-transform" aria-hidden="true"></i>
+            </button>
+            <div class="accordion-panel">
+              <div>
+                <p class="px-4 pb-4 text-sm leading-relaxed text-white/60 sm:px-5">Не обязательно: прямо рядом с сервисом находится автомагазин, многие расходники можно докупить на месте.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts -->
+    <section id="contacts" class="py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <h2 class="text-center font-display text-2xl font-bold sm:text-3xl">Контакты</h2>
+        <p class="mt-3 text-center text-sm text-white/55">Приезжайте в бокс или напишите заранее</p>
+
+        <div class="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2">
+          <div class="rounded-2xl border border-white/10 bg-card p-6 sm:p-8">
+            <ul class="space-y-5 text-sm sm:text-base">
+              <li class="flex gap-4">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent/15 text-accent">
+                  <i data-lucide="map-pin" class="h-5 w-5" aria-hidden="true"></i>
+                </span>
+                <div>
+                  <p class="font-semibold text-white/90">Адрес</p>
+                  <p class="mt-1 text-white/60">г. Махачкала, Советский район, пос. Кяхулай, ул. Таркинская, 32</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent/15 text-accent">
+                  <i data-lucide="clock" class="h-5 w-5" aria-hidden="true"></i>
+                </span>
+                <div>
+                  <p class="font-semibold text-white/90">График работы</p>
+                  <p class="mt-1 text-white/60">ежедневно с 10:00 до 18:00</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent/15 text-accent">
+                  <i data-lucide="phone" class="h-5 w-5" aria-hidden="true"></i>
+                </span>
+                <a href="tel:+79898704958" class="block">
+                  <p class="font-semibold text-white/90">Телефоны</p>
+                  <p class="mt-1 text-accent hover:underline">+7 (989) 870-49-58</p>
+                </a>
+              </li>
+              <li class="pl-[3.75rem]">
+                <a href="tel:+79280645785" class="block text-accent hover:underline">+7 (928) 064-57-85</a>
+                <a href="tel:+79674099580" class="mt-1 block text-accent hover:underline">+7 (967) 409-95-80</a>
+              </li>
+              <li class="flex gap-4">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent/15 text-accent">
+                  <i data-lucide="mail" class="h-5 w-5" aria-hidden="true"></i>
+                </span>
+                <a href="mailto:gun79@yandex.ru" class="block">
+                  <p class="font-semibold text-white/90">Email</p>
+                  <p class="mt-1 text-accent hover:underline">gun79@yandex.ru</p>
+                </a>
+              </li>
+            </ul>
+
+            <a href="https://2gis.ru/makhachkala/firm/70000001025695884" target="_blank" rel="noopener noreferrer" class="mt-8 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-accent font-semibold transition hover:bg-accent-hover">
+              <i data-lucide="map" class="h-5 w-5" aria-hidden="true"></i>
+              Построить маршрут в 2ГИС
+            </a>
+          </div>
+
+          <div class="overflow-hidden rounded-2xl border border-white/10 bg-card">
+            <iframe
+              title="Карта — Автопост на 2ГИС"
+              src="https://widgets.2gis.com/widget?type=firmsonmap&amp;options=eyJwb3MiOnsibGF0Ijo0Mi45NjA1MDEsImxubiI6NDcuNTA0NDM0fSwiZmlybSI6IjcwMDAwMDAxMDI1Njk1ODg0Iiwid2lkdGgiOiIxMDAlIiwiaGVpZ2h0IjoiMzg0In0"
+              class="h-[280px] w-full border-0 sm:h-[384px]"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-card/50 py-10">
+    <div class="mx-auto flex max-w-6xl flex-col items-center gap-6 px-4 text-center sm:px-6 md:flex-row md:justify-between md:text-left">
+      <div class="flex items-center gap-3">
+        <span class="flex h-10 w-10 items-center justify-center rounded-full border-2 border-accent bg-white p-1">
+          <img src="logo.png" alt="" class="h-full w-full object-contain" width="32" height="32">
+        </span>
+        <div>
+          <p class="font-display text-sm font-bold">АВТОПОСТ</p>
+          <p class="text-xs text-white/45">Автосервис · Махачкала</p>
+        </div>
+      </div>
+      <p class="text-xs text-white/40">© 2026 Автопост. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <!-- Mobile sticky WhatsApp -->
+  <a href="https://wa.me/79898704958?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D0%B0%D0%B2%D1%82%D0%BE%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%BF%D0%BE%D1%81%D1%82" target="_blank" rel="noopener noreferrer" class="fixed bottom-0 left-0 right-0 z-50 flex min-h-[56px] items-center justify-center gap-2 bg-[#25D366] px-4 py-3 text-base font-bold text-white shadow-[0_-4px_24px_rgba(0,0,0,0.4)] md:hidden" aria-label="Написать в WhatsApp">
+    <i data-lucide="message-circle" class="h-6 w-6" aria-hidden="true"></i>
+    Написать в WhatsApp
+  </a>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script>
+    lucide.createIcons();
+
+    (function () {
+      const toggle = document.getElementById('menu-toggle');
+      const menu = document.getElementById('mobile-menu');
+      const menuIcon = document.getElementById('menu-icon');
+
+      toggle.addEventListener('click', function () {
+        const open = !menu.classList.contains('hidden');
+        menu.classList.toggle('hidden');
+        toggle.setAttribute('aria-expanded', String(!open));
+        menuIcon.setAttribute('data-lucide', open ? 'menu' : 'x');
+        lucide.createIcons();
+      });
+
+      document.querySelectorAll('.mobile-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          menu.classList.add('hidden');
+          toggle.setAttribute('aria-expanded', 'false');
+          menuIcon.setAttribute('data-lucide', 'menu');
+          lucide.createIcons();
+        });
+      });
+    })();
+
+    (function () {
+      const tabs = document.querySelectorAll('.tab-btn');
+      const panels = {
+        ac: document.getElementById('panel-ac'),
+        disc: document.getElementById('panel-disc'),
+        chassis: document.getElementById('panel-chassis'),
+      };
+
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const id = btn.getAttribute('data-tab');
+          tabs.forEach(function (t) {
+            t.classList.remove('active');
+            t.classList.add('text-white/70');
+            t.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.classList.remove('text-white/70');
+          btn.setAttribute('aria-selected', 'true');
+
+          Object.keys(panels).forEach(function (key) {
+            if (key === id) {
+              panels[key].classList.remove('hidden');
+            } else {
+              panels[key].classList.add('hidden');
+            }
+          });
+        });
+      });
+    })();
+
+    (function () {
+      document.querySelectorAll('.faq-item').forEach(function (item) {
+        const trigger = item.querySelector('.faq-trigger');
+        const panel = item.querySelector('.accordion-panel');
+        const chevron = item.querySelector('.faq-chevron');
+
+        trigger.addEventListener('click', function () {
+          const isOpen = panel.classList.contains('open');
+
+          document.querySelectorAll('.faq-item .accordion-panel').forEach(function (p) {
+            p.classList.remove('open');
+          });
+          document.querySelectorAll('.faq-trigger').forEach(function (t) {
+            t.setAttribute('aria-expanded', 'false');
+          });
+          document.querySelectorAll('.faq-chevron').forEach(function (c) {
+            c.classList.remove('rotate-180');
+          });
+
+          if (!isOpen) {
+            panel.classList.add('open');
+            trigger.setAttribute('aria-expanded', 'true');
+            chevron.classList.add('rotate-180');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
